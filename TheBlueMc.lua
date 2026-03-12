@@ -1,3 +1,40 @@
+if not game:IsLoaded() then
+    repeat task.wait() until game:IsLoaded()
+end
+
+if setfpscap then setfpscap(60) end
+
+task.spawn(function()
+    while task.wait(0.5) do
+        pcall(function()
+            local plr = game.Players.LocalPlayer
+            if not plr then return end
+
+            local char = plr.Character or plr.CharacterAdded:Wait()
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+
+            if hum and hrp then
+                -- code bạn đặt ở đây
+            end
+        end)
+    end
+end)
+local lastTick = tick()
+
+task.spawn(function()
+    while task.wait() do
+        if tick() - lastTick < 0.05 then
+            task.wait(0.05)
+        end
+        lastTick = tick()
+
+        pcall(function()
+            -- code
+        end)
+    end
+end)
+-- 1. CHỐNG CRASH CHO PC & ĐIỆN THOẠI
 local v14 = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))();
 local v15 = v14:CreateWindow({
     Title = "ThienDucScript Hub-Blox Fruit [ Premium ]",-- thay tên bạn muốn đặt
@@ -9026,4 +9063,5 @@ spawn(function()
         end
     end
 end);
+
 
